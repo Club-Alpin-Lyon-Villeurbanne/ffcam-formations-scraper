@@ -133,10 +133,10 @@ Les identifiants ne sont écrits nulle part dans le code : ils sont rangés dans
 1. **Donner l'accès** : un mainteneur donne au nouveau titulaire un accès administrateur au dépôt. C'est lui qui saisira son mot de passe, pour qu'il ne passe par personne d'autre.
 2. **Remplacer les secrets** : dans **Settings → Environments → `<club>-prod`**, sous **Environment secrets**, le nouveau titulaire remplace `FFCAM_EMAIL` et `FFCAM_PASSWORD` par les siens. Un secret ne se lit pas : on l'écrase avec la nouvelle valeur.
 3. **Vérifier le profil** : regardez la variable `FFCAM_PROFILE` du même environment. Si elle est renseignée, elle a été choisie pour l'ancien compte : videz-la ou adaptez-la. Sans elle, le programme prend le profil qui contient « WEBMASTER ».
-4. **Tester** : [lancez un import à la main](#lancer-un-import-à-la-main) sur cet environment, en import à blanc. La ligne `✅ Login SSO et extranet OK` confirme que le nouveau compte fonctionne et voit le bon club.
+4. **Tester** : [lancez un import à la main](#lancer-un-import-à-la-main) sur cet environment, en import à blanc. Deux lignes doivent apparaître : `✅ Login SSO et extranet OK` (le nouveau compte se connecte) et `✅ Le profil extranet est bien celui du club …` (il voit le bon club).
 5. **Retirer l'ancien accès** : un mainteneur retire l'accès administrateur de l'ancien titulaire, s'il n'en a plus besoin.
 
-Chaque environment a ses propres secrets. Un club qui en a plusieurs les change dans chacun : pour Lyon, `lyon-staging` et `lyon-prod`.
+Chaque environment a ses propres secrets et sa propre variable `FFCAM_PROFILE`. Un club qui en a plusieurs refait les étapes 2 à 4 dans chacun : pour Lyon, `lyon-staging` et `lyon-prod`.
 
 Faites la passation **avant** que l'ancien titulaire perde son rôle, pour ne manquer aucun lundi.
 
