@@ -117,12 +117,28 @@ Les causes les plus fréquentes, toutes détectées par le `check` :
 | Message | Cause probable | Que faire |
 |---|---|---|
 | `Identifiants FFCAM refusés` | Le mot de passe du compte FFCAM a changé | Le titulaire du compte met à jour le secret `FFCAM_PASSWORD` de l'environment |
-| `Aucun profil extranet ne contient "…"` ou `Plusieurs profils contiennent "…"` | Le profil extranet du compte a été retiré, renommé ou doublé | Vérifier les profils du compte sur le portail FFCAM, ajuster la variable `FFCAM_PROFILE` |
+| `Aucun profil extranet ne contient "…"` ou `Plusieurs profils contiennent "…"` | Le profil extranet du compte a été retiré, renommé ou doublé | Vérifier les profils du compte sur le portail FFCAM, ajuster la variable `FFCAM_PROFILE`. Si le titulaire a perdu son rôle dans le club : [changer le compte FFCAM](#changer-le-compte-ffcam) |
 | `Le profil extranet est celui du club XXXX, pas YYYY` | Le compte voit un autre club | Vérifier `CLUB_CODE`, ou `FFCAM_PROFILE` si le compte a des profils dans plusieurs clubs |
 | `Portail FFCAM injoignable`, `Extranet injoignable` | Panne passagère de la FFCAM | Relancer quelques heures plus tard |
 | `Base de données : …` | Base injoignable, ou mot de passe de la base changé | Vérifier les secrets `MYSQL_ADDON_*` |
 | `N commission(s) absente(s) de caf_commission` | Une commission a été renommée ou supprimée dans le site | La recréer, ou adapter la correspondance du club |
 | `Aucun adhérent avec un cafnum en XXXX… dans caf_user` | Mauvais `CLUB_CODE`, ou adhérents absents du site | Vérifier `CLUB_CODE` et la table `caf_user` |
+
+## Changer le compte FFCAM
+
+L'import se connecte à l'extranet avec le compte FFCAM d'un membre du club. Si ce membre change de rôle, il perd son profil extranet et l'import échoue. Il faut alors passer au compte de la personne qui a repris le rôle.
+
+Les identifiants ne sont écrits nulle part dans le code : ils sont rangés dans les secrets de l'environment GitHub du club. C'est là qu'on les remplace.
+
+1. **Donner l'accès** : un mainteneur donne au nouveau titulaire un accès administrateur au dépôt. C'est lui qui saisira son mot de passe, pour qu'il ne passe par personne d'autre.
+2. **Remplacer les secrets** : dans **Settings → Environments → `<club>-prod`**, sous **Environment secrets**, le nouveau titulaire remplace `FFCAM_EMAIL` et `FFCAM_PASSWORD` par les siens. Un secret ne se lit pas : on l'écrase avec la nouvelle valeur.
+3. **Vérifier le profil** : regardez la variable `FFCAM_PROFILE` du même environment. Si elle est renseignée, elle a été choisie pour l'ancien compte : videz-la ou adaptez-la. Sans elle, le programme prend le profil qui contient « WEBMASTER ».
+4. **Tester** : [lancez un import à la main](#lancer-un-import-à-la-main) sur cet environment, en import à blanc. La ligne `✅ Login SSO et extranet OK` confirme que le nouveau compte fonctionne et voit le bon club.
+5. **Retirer l'ancien accès** : un mainteneur retire l'accès administrateur de l'ancien titulaire, s'il n'en a plus besoin.
+
+Chaque environment a ses propres secrets. Un club qui en a plusieurs les change dans chacun : pour Lyon, `lyon-staging` et `lyon-prod`.
+
+Faites la passation **avant** que l'ancien titulaire perde son rôle, pour ne manquer aucun lundi.
 
 ## Corriger des données à la main
 

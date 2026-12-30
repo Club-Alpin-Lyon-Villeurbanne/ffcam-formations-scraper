@@ -41,7 +41,7 @@ flowchart TD
 
 Quelques précautions :
 
-- **Le compte FFCAM** sert chaque lundi. Si son mot de passe change, l'import échoue jusqu'à ce que le nouveau soit saisi dans GitHub. Si le compte a plusieurs profils extranet, le programme prend celui qui contient « WEBMASTER » ; pour un autre, on le précise dans la variable `FFCAM_PROFILE`.
+- **Le compte FFCAM** sert chaque lundi. Si son mot de passe change, l'import échoue jusqu'à ce que le nouveau soit saisi dans GitHub. Si le compte a plusieurs profils extranet, le programme prend celui qui contient « WEBMASTER » ; pour un autre, on le précise dans la variable `FFCAM_PROFILE`. Si le titulaire change de rôle, voir [Changer le compte FFCAM](suivre-et-depanner.md#changer-le-compte-ffcam).
 - **La base du site** doit déjà contenir les tables `formation_*`. C'est la plateforme du site qui les crée, pas ce programme. Le programme lit `caf_user` et `caf_commission`, et écrit dans les tables `formation_*`.
 
 ## 2. Écrire la correspondance des commissions
